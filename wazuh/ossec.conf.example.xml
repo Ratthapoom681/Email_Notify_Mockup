@@ -1,0 +1,21 @@
+<ossec_config>
+  <global>
+    <email_notification>yes</email_notification>
+    <smtp_server>127.0.0.1</smtp_server>
+    <email_from>your-account@gmail.com</email_from>
+    <email_to>soc@example.com</email_to>
+    <email_to>secops@example.com</email_to>
+    <email_maxperhour>100</email_maxperhour>
+  </global>
+
+  <alerts>
+    <email_alert_level>10</email_alert_level>
+  </alerts>
+
+  <email_alerts>
+    <email_to>soc@example.com</email_to>
+    <email_to>secops@example.com</email_to>
+    <group>authentication_failed,|syscheck,|windows,</group>
+    <do_not_delay/>
+  </email_alerts>
+</ossec_config>

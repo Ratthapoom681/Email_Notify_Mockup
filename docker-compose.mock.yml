@@ -1,0 +1,8 @@
+services:
+  wazuh-mail-mock:
+    image: axllent/mailpit:latest
+    container_name: wazuh-mail-mock
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"

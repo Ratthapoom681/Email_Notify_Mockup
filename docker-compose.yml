@@ -1,0 +1,18 @@
+services:
+  wazuh-gmail-relay:
+    image: boky/postfix:latest
+    container_name: wazuh-gmail-relay
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TZ: ${TZ}
+      RELAYHOST: ${RELAYHOST}
+      RELAYHOST_USERNAME: ${RELAYHOST_USERNAME}
+      RELAYHOST_PASSWORD: ${RELAYHOST_PASSWORD}
+      RELAYHOST_TLS_LEVEL: ${RELAYHOST_TLS_LEVEL}
+      ALLOWED_SENDER_DOMAINS: ${ALLOWED_SENDER_DOMAINS}
+      POSTFIX_myhostname: ${POSTFIX_MYHOSTNAME}
+      POSTFIX_smtp_tls_wrappermode: ${POSTFIX_SMTP_TLS_WRAPPERMODE}
+    ports:
+      - "127.0.0.1:25:587"
